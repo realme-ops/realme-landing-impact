@@ -1,0 +1,79 @@
+/* 소개팅 랜딩 색 시안 (2026-12-10, 사용자 지정) — 크림 아이보리 70 · 블랙 20 · 레드 포인트 10 (12/10 2차 조정)
+   index_sogaeting.html 이 theme-charcoal2.css 대신 불러온다. 배치·내용은 index.html 과 같다.
+   크림 아이보리 = 기본 바탕 / 블랙 = 룩북·플랜·하단 바 (히어로는 12/10 3차에 크림으로) / 레드 = 버튼·강조·뱃지 + 마지막 신청 구간 하나 */
+:root{
+  --ivory:#FFFEFA; --ivory-deep:#F9F6EE; --ink:#111111; --ink-2:#1C1B19; --rd:#C8102E; --rd-deep:#9E0C24;
+  --navy:var(--ivory); --navy-deep:var(--ivory-deep); --navy-card:#FFFFFF;
+  --white:var(--ink); --muted:#6E675C; --ink-mid:#6E675C;
+  --line:#E4DAC4; --line-soft:rgba(17,17,17,.045); --shadow:rgba(17,17,17,.10);
+  --red:var(--rd); --red-deep:var(--rd-deep);
+  --lime:var(--rd); --lime-soft:#E7A3AD;
+  --terra-bright:var(--rd); --terra-soft:rgba(200,16,46,.10); --terra-line:rgba(200,16,46,.34);
+  --tw-terra:var(--rd);
+}
+body{background:var(--ivory);}
+.tw-nav{background:rgba(255,254,250,.96);}
+.tw-nav__brand{color:var(--ink);}
+.eyebrow,.hero-eyebrow,.landing .svc-head .svc-step{color:var(--rd);}
+.sec-title em,.hero-title em,.landing .team-title em{background:linear-gradient(transparent 62%, rgba(200,16,46,.22) 62%);color:var(--white);}
+.landing .op-first::before{color:var(--rd);}
+.landing .op-off,.op-badge{background:var(--rd);color:#fff;}
+.landing .stars{color:var(--rd);}
+.landing .pain-card,.offer-plan.hot{background:#FFFFFF;}
+.info-notice p,.landing [style*="#8a4b34"]{color:var(--rd-deep);}
+.live-viewers b{color:var(--rd);} .lv-dot{background:var(--rd);}
+/* 파란 그림자(style-ink 에 박힌 값)를 레드로 */
+.landing a[class*="cta"],.landing .apply-cta,.tw-nav__cta{box-shadow:0 6px 20px rgba(200,16,46,.28);}
+
+/* ── 블랙 구간: 변수만 뒤집는다 ── */
+.landing .lookbook,.landing .plans-sec{
+  --navy:var(--ink); --navy-deep:var(--ink-2); --navy-card:var(--ink-2);
+  --white:var(--ivory); --muted:#B9B1A3; --ink-mid:#B9B1A3; --line:#34322E; --shadow:rgba(0,0,0,.4);
+  background:var(--ink); color:var(--ivory);
+}
+.landing .lookbook .eyebrow,.landing .plans-sec .eyebrow{color:#FF5A6E;}
+.landing .lookbook .sec-title em,.landing .plans-sec .sec-title em{
+  background:none;color:#FF4058;}
+.landing .hero .hero-offer-pill{background:var(--rd);color:#fff;border-color:transparent;}
+.landing .hero .hero-offer-pill b{color:#fff;}
+/* 블랙 구간 안의 밝은 카드는 다시 밝은 글씨 규칙으로 */
+.landing .plans-sec .offer-plan{background:#34312C;border:1px solid #57524A;--muted:#D2CABB;--line:#57524A;}
+.landing .plans-sec .offer-plan.hot{background:var(--ivory);border-color:var(--rd);
+  --white:var(--ink); --muted:#6E675C; --line:#DDD3C2; color:var(--ink);}
+
+.landing .hero .hero-title em{background:none;color:var(--rd);}
+.landing .hero .hero-hint{color:var(--rd);}
+.ba-tag.a{color:var(--ink);}
+
+/* ── 레드 구간: 마지막 신청 하나만 ── */
+.landing .apply{
+  --white:#fff; --muted:rgba(255,255,255,.82); --line:rgba(255,255,255,.3); --navy-deep:rgba(0,0,0,.14);
+  background:var(--rd); color:#fff;
+}
+.landing .apply .eyebrow{color:#fff;opacity:.85;}
+.landing .apply .sec-title em{background:none;color:#fff;}
+.landing .apply .info-table{--white:var(--ink); --muted:#6E675C; --line:#DDD3C2; color:var(--ink);}
+.landing .apply .info-notice{background:rgba(0,0,0,.16);}
+.landing .apply .info-notice p,.landing .apply .info-notice b{color:#fff;}
+.landing .apply .apply-cta,.landing .apply a[class*="cta"]{background:var(--ink);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3);}
+
+/* ── 하단 고정 바: 블랙 바 + 레드 버튼 ── */
+.sticky-cta{background:var(--ink);}
+.sticky-cta__btn{background:var(--rd);color:#fff;}
+.sticky-cta__btn:hover{background:var(--rd-deep);}
+.tw-sticky__text strong{color:#fff;}
+
+/* 히어로 "UP" 크게 (2026-12-10) — 광고 랜딩처럼 한 단어만 튀게 */
+.landing .hero .hero-title .hero-up{display:inline-block;font-size:1.75em;font-weight:900;font-style:italic;line-height:.9;letter-spacing:-.03em;vertical-align:-.08em;margin-left:2px;}
+
+/* 히어로 영상 (2026-12-10) — 슬라이더 자리에 4:5 영상. 슬라이더는 숨김 */
+.landing .hero .slider{display:none;}
+.landing .hero .hero-video{max-width:340px;margin:18px auto 0;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#111;box-shadow:0 10px 30px rgba(17,17,17,.14);}
+.landing .hero .hero-video video{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;}
+/* 어두운 플랜 카드(파인딩·멤버십) 안의 레드는 밝은 레드로 — 가격·체크가 묻히지 않게 (2026-12-10) */
+.landing .plans-sec .offer-plan:not(.hot){--red:#FF7285;--lime:#FF7285;--rd:#FF7285;--terra-bright:#FF7285;}
+
+/* 배경으로 쓴 레드 제거 (2026-12-10 사용자 지시) — 마지막 신청 구간은 블랙 배경 + 레드 버튼. 레드는 버튼·글자 강조에만 */
+.landing .apply{background:var(--ink);}
+.landing .apply .info-notice{background:rgba(255,255,255,.08);}
+.landing .apply .apply-cta,.landing .apply a[class*="cta"]{background:var(--rd);color:#fff;}

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>
+(function () {
+  // 메타 광고 UTM 매크로 미치환 처리 (2026-08-24)
+  // {{ad.name}} 등이 그대로 들어오는 클릭 = 광고 리다이렉트를 안 탄 자연 유입(게시물 공유·프로필 등).
+  // utm_medium=paid 는 고정 문자열이라 그대로 두면 유료 세션으로 잘못 집계된다.
+  // GA4가 첫 page_view에서 쿼리스트링을 읽기 전에 URL을 바로잡아야 하므로 head 최상단에서 동기 실행.
+  try {
+    var url = new URL(window.location.href);
+    var qs = url.searchParams;
+    var MACRO = /\{\{|%7B%7B/i;
+    var unresolved = [];
+    qs.forEach(function (v, k) {
+      if (MACRO.test(decodeURIComponent(v || ''))) unresolved.push(k);
+    });
+    if (!unresolved.length) return;
+    unresolved.forEach(function (k) { qs.delete(k); });
+    qs.set('utm_source', 'instagram');
+    qs.set('utm_medium', 'social');
+    qs.set('utm_campaign', 'meta_post_unresolved');
+    url.search = qs.toString();
+    window.history.replaceState(null, '', url.toString());
+    window.__utmMacroUnresolved = true;
+    window.__utmMacroFields = unresolved.join(',');
+  } catch (e) { /* 절대 랜딩을 죽이지 않는다 */ }
+})();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>리얼미 · 첫 방문 50% 특별 혜택</title>
+<meta name="description" content="남성 이미지 컨설팅 리얼미, 첫 방문 50% 특별 혜택. 원데이 플랜에 사용할 수 있습니다." />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="리얼미 · 첫 방문 50% 특별 혜택" />
+<meta property="og:description" content="남성 이미지 컨설팅 리얼미, 첫 방문 원데이 플랜 50% 특별 혜택." />
+<meta property="og:url" content="https://impact-me.real-me.co.kr" />
+<meta name="robots" content="noindex" />
+
+<!-- 트래킹 ID (GTM 미사용, 단일 캠페인 랜딩) -->
+<script>
+  window.REALME_CONFIG = {
+    GA4_ID:        "G-TYWS49LKCM",
+    META_PIXEL_ID: "468864818533646"
+  };
+</script>
+<!-- Google Analytics 4 -->
+<script>
+(function(){var id=window.REALME_CONFIG.GA4_ID;if(!id||id.indexOf('X')>-1)return;
+var s=document.createElement('script');s.async=true;
+s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+window.gtag=gtag;gtag('js',new Date());gtag('config',id);})();
+</script>
+<!-- Meta Pixel -->
+<script>
+(function(){var id=window.REALME_CONFIG.META_PIXEL_ID;if(!id||id.indexOf('0000000000000000')===0)return;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');fbq('init',id);fbq('track','PageView');})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style-ink.css?v=20260724blue" />
+<!-- the-way 스킨 (2026-11-30 시안): 글꼴 + 덮어쓰기 스타일. 이 두 줄을 빼면 원래 모습 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="theway-skin.css?v=20261204c" />
+<link rel="stylesheet" href="theme-ivory-black-red.css?v=2" />
+<link rel="stylesheet" href="theme-review.css?v=2" />
+<style>
+/* 2026-07-24 인라인 보정: 스텝(제목-사진-내용) 레이아웃 + 쇼룸 통계 스트립 + 쇼룸 사진 확대 */
+.svc-head{text-align:center;}
+.svc-head .svc-step{margin-bottom:6px;}
+.svc-head .svc-title{font-size:26px;margin-bottom:0;}
+.svc-head .svc-room{font-size:13.5px;font-weight:600;color:var(--muted);margin-top:7px;}
+.svc-media{max-width:440px;margin:0 auto;}
+.svc-body{width:100%;max-width:520px;margin:0 auto;}
+.stats-strip{display:flex;justify-content:center;gap:38px;margin:26px auto 2px;text-align:center;}
+.stats-strip .stat b{display:block;font-family:'Libre Bodoni',serif;font-size:30px;font-weight:700;color:var(--lime);line-height:1.25;}
+.stats-strip .stat span{font-size:12.5px;color:var(--muted);}
+
+.shroom-img{flex:0 0 440px;}
+@media (max-width:600px){ .shroom-img{flex:0 0 320px;} }
+@media (max-width:520px){
+  .svc-head .svc-title{font-size:22px;}
+  .svc-media{max-width:330px;}
+  .stats-strip{gap:22px;}
+  .stats-strip .stat b{font-size:23px;}
+}
+</style>
+</head>
+<body>
+<!-- ============================================================
+     ✏️  텍스트 수정 가이드 (읽고 지우지 마세요)
+     ------------------------------------------------------------
+     · 고쳐도 되는 것 : > 와 < 사이의 한글 글자
+         예)  <h2 class="sec-title">여기 제목만 고치기</h2>
+              <p>여기 설명 문장만 고치기</p>
+     · 절대 건드리면 안 되는 것 : < > 안의 영어/기호 (태그·class·href 등)
+     · <em>초록 강조</em>  ·  <b>진한 강조</b>  ·  <br> 는 줄바꿈
+     · 섹션은 아래 번호 주석으로 찾기 :
+         1히어로 2문제공감 3왜안됐나 4서비스상세 5왜리얼미
+         5.5쇼룸갤러리 6카톡후기 7마퀴 8실제후기
+         9플랜·가격 10FAQ 11최종CTA
+     · 저장(Ctrl+S) → 브라우저 새로고침(F5) 하면 바로 반영
+     ============================================================ -->
+<!-- 상단 고정 바 (the-way 스킨, 2026-11-30 시안) -->
+<header class="tw-nav"><div class="tw-nav__inner"><a class="tw-nav__brand" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">REAL ME</a><a href="#" class="tw-nav__cta js-typeform" data-cta="nav">50% 혜택 신청</a></div></header>
+<main class="landing">
+  <!-- 후기형 랜딩 시안 2026-12-10: index_sogaeting.html 에서 구간 순서·히어로만 바꾼 것. 프사 촬영 구간 없음 -->
+  <section data-sec="disc_s01_hero" class="hero" data-reveal>
+    <div class="nav-row">STYLING<img class="brand-logo" src="images/logo-white.png" alt="REAL ME">PERSONAL</div>
+
+    <h1 data-mark="hero_title" class="hero-title rv-title">뭘 입어도<br>어정쩡한 느낌,<br><em class="rv-one">하루 만에 걷어내자!</em></h1>
+    <p data-mark="hero_sub" class="hero-sub">디렉터와 1:1 스타일링,<br><b>90분 만에 달라집니다.</b></p>
+    <div class="rv-proof" data-mark="hero_proof">
+      <div><b>4.93</b><span>네이버 평점</span></div>
+      <div><b>500건+</b><span>방문 리뷰</span></div>
+      <div><b>3,000명</b><span>누적 고객</span></div>
+    </div>
+
+    <div data-mark="hero_hint" class="hero-hint" aria-hidden="true">↓ 받은 분들 모습부터 보세요</div>
+
+    <!-- 2026-12-10 히어로 영상: 실제 고객 4명 디렉팅 → 애프터 (비포애프터 슬라이더 대신). 슬라이더는 main.js 가 참조해서 지우지 않고 숨김 -->
+    <div data-mark="hero_video" class="hero-video">
+      <video src="images/hero-directing.mp4?v=4" autoplay muted loop playsinline preload="metadata" aria-label="리얼미에서 디렉팅 받는 실제 고객 영상"></video>
+    </div>
+    <div data-mark="hero_slider" class="slider">
+      <div class="slider-view">
+        <div class="slider-track" id="baTrack">
+          <div class="ba-slide"><div class="ba-card"><span class="ba-tag">BEFORE</span><div class="imgslot r34" data-label="ba-before-1.jpg"><img src="images/ba-before-1.jpg" alt="비포 1" onerror="this.style.display='none'"></div></div><div class="ba-card after"><span class="ba-tag a">AFTER</span><div class="imgslot r34" data-label="ba-after-1.jpg"><img src="images/ba-after-1.jpg" alt="애프터 1" onerror="this.style.display='none'"></div></div></div>
+          <div class="ba-slide"><div class="ba-card"><span class="ba-tag">BEFORE</span><div class="imgslot r34" data-label="ba-before-2.jpg"><img src="images/ba-before-2.jpg" alt="비포 2" onerror="this.style.display='none'"></div></div><div class="ba-card after"><span class="ba-tag a">AFTER</span><div class="imgslot r34" data-label="ba-after-2.jpg"><img src="images/ba-after-2.jpg" alt="애프터 2" onerror="this.style.display='none'"></div></div></div>
+          <div class="ba-slide"><div class="ba-card"><span class="ba-tag">BEFORE</span><div class="imgslot r34" data-label="ba-before-3.jpg"><img src="images/ba-before-3.jpg" alt="비포 3" onerror="this.style.display='none'"></div></div><div class="ba-card after"><span class="ba-tag a">AFTER</span><div class="imgslot r34" data-label="ba-after-3.jpg"><img src="images/ba-after-3.jpg" alt="애프터 3" onerror="this.style.display='none'"></div></div></div>
+          <div class="ba-slide"><div class="ba-card"><span class="ba-tag">BEFORE</span><div class="imgslot r34" data-label="ba-before-4.jpg"><img src="images/ba-before-4.jpg" alt="비포 4" onerror="this.style.display='none'"></div></div><div class="ba-card after"><span class="ba-tag a">AFTER</span><div class="imgslot r34" data-label="ba-after-4.jpg"><img src="images/ba-after-4.jpg" alt="애프터 4" onerror="this.style.display='none'"></div></div></div>
+          <div class="ba-slide"><div class="ba-card"><span class="ba-tag">BEFORE</span><div class="imgslot r34" data-label="ba-before-5.jpg"><img src="images/ba-before-5.jpg" alt="비포 5" onerror="this.style.display='none'"></div></div><div class="ba-card after"><span class="ba-tag a">AFTER</span><div class="imgslot r34" data-label="ba-after-5.jpg"><img src="images/ba-after-5.jpg" alt="애프터 5" onerror="this.style.display='none'"></div></div></div>
+          <div class="ba-slide"><div class="ba-card"><span class="ba-tag">BEFORE</span><div class="imgslot r34" data-label="ba-before-6.jpg"><img src="images/ba-before-6.jpg" alt="비포 6" onerror="this.style.display='none'"></div></div><div class="ba-card after"><span class="ba-tag a">AFTER</span><div class="imgslot r34" data-label="ba-after-6.jpg"><img src="images/ba-after-6.jpg" alt="애프터 6" onerror="this.style.display='none'"></div></div></div>
+        </div>
+      </div>
+      <button class="slider-btn prev" id="baPrev" aria-label="이전">‹</button>
+      <button class="slider-btn next" id="baNext" aria-label="다음">›</button>
+      <div class="slider-dots" id="baDots"></div>
+    </div>
+
+    <p class="slider-caption">* 리얼미에서 디렉팅 받은 실제 고객 영상입니다.</p>
+    <a href="#plans" class="hero-offer-pill">첫 방문 원데이 플랜 <b>50%</b> 혜택 <span class="hop-go">가격 보기 ↓</span></a>
+  </section>
+
+  <section data-sec="disc_s09_review_text" class="reviews-text" data-reveal>
+    <div class="eyebrow">REAL REVIEWS</div>
+    <h2 class="sec-title"><em>3,000명+</em>이 받은 디렉팅, 실제 후기</h2>
+    <p class="sec-sub">네이버 플레이스 별점 <b>4.93</b> · 방문 리뷰 <b>500건 이상</b><br><span style="font-size:12.5px;">* 2026년 11월 17일 기준</span></p>
+    <div class="rv-list">
+      <div class="rv-item">
+        <div class="imgslot r-sq" data-label="review-1.jpg"><img src="images/review-1.jpg" alt="후기 사진 1" onerror="this.style.display='none'"></div>
+        <div class="rv-text"><div class="rv-top"><b>연*혁</b><span class="stars">★★★★★</span></div><p class="rv-head">“옷태 나게 어깨 잡아주시고 허리 접는 법도 알려주셔서 좋았어요”</p><p>좀 낯설지 않을까 걱정했는데 옷태 나게 어깨 잡아주시고 허리 접는 법도 알려주셔서 좋았어요~ 디렉터님이 친절하고 자세하게 알려주셔서 좋았어요!</p></div>
+      </div>
+      <div class="rv-item">
+        <div class="imgslot r-sq" data-label="review-2.jpg"><img src="images/review-2.jpg" alt="후기 사진 2" onerror="this.style.display='none'"></div>
+        <div class="rv-text"><div class="rv-top"><b>문*진</b><span class="stars">★★★★★</span></div><p class="rv-head">“누구에게나 본인에게 맞는 색이 있습니다”</p><p>누구에게나 본인에게 맞는 색이 있습니다. 내가 변화될 수 있을까? 라는 고민을 하시고 계신다면, 일단 한번 받아보세요. 무조건 바뀔 수 있습니다.</p></div>
+      </div>
+      <div class="rv-item">
+        <div class="imgslot r-sq" data-label="review-3.jpg"><img src="images/review-3.jpg" alt="후기 사진 3" onerror="this.style.display='none'"></div>
+        <div class="rv-text"><div class="rv-top"><b>박*원</b><span class="stars">★★★★★</span></div><p class="rv-head">“고민하는 것보다 시간도 아끼고 빨리 다음 연애를 준비할 수 있는 것 같아요”</p><p>잘 모르겠으면 고민하지 말고 컨설팅 받는 게 고민하는 것보다 시간도 아끼고 빨리 다음 연애를 준비할 수 있는 것 같아요.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-sec="disc_s07_review_kakao" class="reviews-kakao" data-reveal>
+    <div class="eyebrow">REAL STORY</div>
+    <h2 class="sec-title">리얼미에서 디렉팅 받고<br><em>연애 시작했다고 연락 주셨어요</em></h2>
+    <div class="kakao-grid">
+      <div class="imgslot r-free" data-label="kakao-1.jpg"><img src="images/kakao-1.jpg" alt="카톡 후기 1" onerror="this.style.display='none'"></div>
+      <div class="imgslot r-free" data-label="kakao-2.jpg"><img src="images/kakao-2.jpg" alt="카톡 후기 2" onerror="this.style.display='none'"></div>
+      <div class="imgslot r-free" data-label="kakao-3.jpg"><img src="images/kakao-3.jpg" alt="카톡 후기 3" onerror="this.style.display='none'"></div>
+    </div>
+    <p class="kakao-more">* 디렉팅 후 실제로 받은 카톡 메시지들입니다.</p>
+  </section>
+
+  <section data-sec="disc_s02_pain" class="pain" data-reveal>
+    <div class="eyebrow">READY TO CHANGE</div>
+    <h2 class="sec-title">혹시, 이 중에<br><em>내 얘기가 있나요?</em></h2>
+    <div class="pain-list">
+      <div class="pain-card"><span class="pain-no">01</span><p>소개팅이 들어와도 보낼 사진이 없었어요.</p></div>
+      <div class="pain-card"><span class="pain-no">02</span><p>옷은 보통 엄마나 여자친구, 동생이 사준 것을 입었어요.</p></div>
+      <div class="pain-card"><span class="pain-no">03</span><p>무*사, 유니*로 마네킹이 입은 옷 중 괜찮아 보이는 걸 사는데, 막상 제가 입으면 안 어울릴 때가 많아요.</p></div>
+      <div class="pain-card"><span class="pain-no">04</span><p>친구랑 찍은 사진이나 셀카를 보냈는데, 소개팅이 성사가 안 됐어요.</p></div>
+      <div class="pain-card"><span class="pain-no">05</span><p>어깨도 좁고 배도 나오고. 몸을 가리기 위해서 어둡고 두꺼운 옷만 입었어요.</p></div>
+    </div>
+    <p class="pain-close">전부, 리얼미 고객분들이<br><em>첫 상담에서 실제로 하신 말</em>이에요.</p>
+  </section>
+
+  <section data-sec="disc_s04_showroom" class="showroom" data-reveal>
+    <div class="eyebrow">OUR SHOWROOM</div>
+    <h2 class="sec-title">잠실점 · 강남점<br><em>업계 가장 큰 규모 프라이빗 쇼룸</em></h2>
+    <p class="sec-sub">이 규모의 <b>남성 전문 스타일링 쇼룸</b>, 어디서도 보기 어렵습니다.<br>이 공간 안에서 진단부터 스타일링까지 모든 게 끝납니다.</p>
+    <div class="stats-strip">
+      <div class="stat"><b>3,000+</b><span>누적 방문 고객</span></div>
+      <div class="stat"><b>9,000+</b><span>누적 스타일링 시간</span></div>
+      <div class="stat"><b>18,000+</b><span>스타일링 의류</span></div>
+    </div>
+    <div class="shroom-marquee">
+      <div class="shroom-track" id="shroomTrack">
+        <div class="imgslot r43 shroom-img" data-label="showroom-1.jpg"><img src="images/showroom-1.jpg" alt="리얼미 쇼룸 1" onerror="this.style.display='none'"></div>
+        <div class="imgslot r43 shroom-img" data-label="showroom-2.jpg"><img src="images/showroom-2.jpg" alt="리얼미 쇼룸 2" onerror="this.style.display='none'"></div>
+        <div class="imgslot r43 shroom-img" data-label="showroom-3.jpg"><img src="images/showroom-3.jpg" alt="리얼미 쇼룸 3" onerror="this.style.display='none'"></div>
+        <div class="imgslot r43 shroom-img" data-label="showroom-4.jpg"><img src="images/showroom-4.jpg" alt="리얼미 쇼룸 4" onerror="this.style.display='none'"></div>
+        <div class="imgslot r43 shroom-img" data-label="showroom-5.jpg"><img src="images/showroom-5.jpg" alt="리얼미 쇼룸 5" onerror="this.style.display='none'"></div>
+        <div class="imgslot r43 shroom-img" data-label="showroom-6.jpg"><img src="images/showroom-6.jpg" alt="리얼미 쇼룸 6" onerror="this.style.display='none'"></div>
+        <div class="imgslot r43 shroom-img" data-label="showroom-7.jpg"><img src="images/showroom-7.jpg" alt="리얼미 쇼룸 7" onerror="this.style.display='none'"></div>
+        <div class="imgslot r43 shroom-img" data-label="showroom-8.jpg"><img src="images/showroom-8.jpg" alt="리얼미 쇼룸 8" onerror="this.style.display='none'"></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-sec="disc_s06_service" class="service" data-reveal>
+    <div class="eyebrow">HOW IT WORKS</div>
+    <h2 class="sec-title">리얼미는 이렇게 <em>진행</em>됩니다</h2>
+    <p class="sec-sub">단계마다 제공하는 서비스를 안내드립니다.</p>
+
+    <!-- STEP 1 · 파인딩 -->
+    <div class="svc-block">
+            <div class="svc-head">
+        <span class="svc-step">STEP 1 · 파인딩 플랜</span>
+        <h3 class="svc-title">나를 정확히 아는 것부터</h3>
+        <p class="svc-room">프라이빗 룸에서 1:1 진단 (30분)</p>
+      </div>
+      <div class="svc-media">
+        <div class="svc-carousel">
+          <div class="svc-ctrack">
+            <div class="svc-slide imgslot r43" data-label="service-1-1.jpg"><img src="images/service-1-1.jpg" alt="파인딩 진단 1" onerror="this.style.display='none'"></div>
+            <div class="svc-slide imgslot r43" data-label="service-1-2.jpg"><img src="images/service-1-2.jpg" alt="파인딩 진단 2" onerror="this.style.display='none'"></div>
+            <div class="svc-slide imgslot r43" data-label="service-1-3.jpg"><img src="images/service-1-3.jpg" alt="파인딩 진단 3" onerror="this.style.display='none'"></div>
+          </div>
+          <button class="svc-nav prev" aria-label="이전">‹</button>
+          <button class="svc-nav next" aria-label="다음">›</button>
+          <div class="svc-dots"></div>
+        </div>
+      </div>
+      <div class="svc-body">
+          <ul class="svc-list">
+          <li>타인이 보는 본인의 첫 인상 진단</li>
+          <li>얼굴형 · 체형 · 분위기 · 피부톤 진단</li>
+          <li>진단 결과표 제공 (PDF)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- STEP 2 · 원데이 -->
+    <div class="svc-block reverse">
+            <div class="svc-head">
+        <span class="svc-step">STEP 2 · 원데이 플랜</span>
+        <h3 class="svc-title">직접 입어보며 내 것으로</h3>
+        <p class="svc-room">프라이빗 룸에서 1:1 교육 (90분)</p>
+      </div>
+      <div class="svc-media">
+        <div class="svc-carousel">
+          <div class="svc-ctrack">
+            <div class="svc-slide imgslot r43" data-label="service-2-1.jpg"><img src="images/service-2-1.jpg" alt="원데이 디렉팅 1" onerror="this.style.display='none'"></div>
+            <div class="svc-slide imgslot r43" data-label="service-2-2.jpg"><img src="images/service-2-2.jpg" alt="원데이 디렉팅 2" onerror="this.style.display='none'"></div>
+            <div class="svc-slide imgslot r43" data-label="service-2-3.jpg"><img src="images/service-2-3.jpg" alt="원데이 디렉팅 3" onerror="this.style.display='none'"></div>
+          </div>
+          <button class="svc-nav prev" aria-label="이전">‹</button>
+          <button class="svc-nav next" aria-label="다음">›</button>
+          <div class="svc-dots"></div>
+        </div>
+      </div>
+      <div class="svc-body">
+                <ul class="svc-list">
+          <li>체형 진단 (어깨·허리·다리 비율로 보완·강조 포인트 파악)</li>
+          <li>얼굴·인상 진단 (얼굴형·눈코입 비율·표정·분위기)</li>
+          <li>헤어·피부 타입 진단 (모질·피부 톤)</li>
+          <li>헤어 스타일링 (얼굴형·모질에 맞는 추천 + 현장 연출)</li>
+          <li>셀렉션 피팅 (색감·질감, 체형 보완하는 핏 만드는 법)</li>
+          <li>내추럴 SNS 프로필 촬영</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- STEP 3 · 멤버십 -->
+    <div class="svc-block">
+            <div class="svc-head">
+        <span class="svc-step">STEP 3 · 멤버십</span>
+        <h3 class="svc-title">계절이 바뀌어도 유지되도록</h3>
+      </div>
+      <div class="svc-media">
+        <div class="svc-carousel">
+          <div class="svc-ctrack">
+            <div class="svc-slide imgslot r43" data-label="service-3-1.jpg"><img src="images/service-3-1.jpg" alt="멤버십 1" onerror="this.style.display='none'"></div>
+            <div class="svc-slide imgslot r43" data-label="service-3-2.jpg"><img src="images/service-3-2.jpg" alt="멤버십 2" onerror="this.style.display='none'"></div>
+            <div class="svc-slide imgslot r43" data-label="service-3-3.jpg"><img src="images/service-3-3.jpg" alt="멤버십 3" onerror="this.style.display='none'"></div>
+          </div>
+          <button class="svc-nav prev" aria-label="이전">‹</button>
+          <button class="svc-nav next" aria-label="다음">›</button>
+          <div class="svc-dots"></div>
+        </div>
+      </div>
+      <div class="svc-body">
+          <ul class="svc-list">
+	  <li>3가지 멤버십 운영 (Essential · Signature · Iconic)</li>
+          <li>적립금을 충전해 방문할 때마다 차감하는 방식</li>
+          <li>원데이 플랜 무료 진행</li>
+          <li>리얼미 프리미엄 착장 구매 가능</li>
+          <li>시즌별 착장 추천 및 이미지 업데이트 관리</li>
+               </ul>
+      </div>
+    </div>
+  </section>
+
+  <section data-sec="disc_s05_whyus" class="whyus" data-reveal>
+    <div class="eyebrow">WHY REAL ME</div>
+    <h2 class="sec-title">리얼미가 <em>다른 이유</em></h2>
+    <p class="sec-sub">단발성 진단이나 그룹 강의와는 접근 자체가 다릅니다.</p>
+    <div class="whyus-grid">
+      <div class="whyus-card">
+        <span class="whyus-ico">01</span>
+        <h3>남성 이미지에만 집중</h3>
+        <p>남성의 체형과 상황, 라이프스타일에 맞춘 스타일링. 실제 옷을 만져보며 색감, 질감 등을 조언받습니다. </p>
+      </div>
+      <div class="whyus-card">
+        <span class="whyus-ico">02</span>
+        <h3>디렉터와 1:1로 진행</h3>
+        <p>여러 명을 한 번에 보는 강의가 아니라, 오직 한 사람만을 위한 진단과 디렉팅으로 깊이가 다릅니다.</p>
+      </div>
+      <div class="whyus-card">
+        <span class="whyus-ico">03</span>
+        <h3>진단부터 유지까지 한 곳에서</h3>
+        <p>헤어샵에서 머리 받고, 모르는 사람과 동행 쇼핑? 진단·피팅·헤어·유지까지 한 공간에서 내가 유지할 수 있는 스타일로 완성됩니다.</p>
+      </div>
+      <div class="whyus-card">
+        <span class="whyus-ico">04</span>
+        <h3>유니클로 본사 · 글로벌 프라이빗 쇼퍼</h3>
+        <p>유니클로 본사 MD·디자이너, 해외 VIP 자산가를 전담하던 글로벌 프라이빗 쇼퍼 출신 디렉터가 직접 진행합니다. 유행을 그대로 따라가는 코디가 아니라, 내 체형과 상황에 맞는 스타일을 1:1로 잡아 드립니다.</p>
+      </div>
+    </div>
+
+    <!-- 디렉터 팀 credential -->
+    <div class="team-panel">
+      <span class="team-eyebrow">REAL ME 디렉터 팀</span>
+      <h3 class="team-title">연예인 스타일리스트가 아니라,<br><em>일반인 체형 전문가</em></h3>
+      <p class="team-desc">2022년부터 <b>3,000명 이상</b>, 일반인 체형 보완에만 집중해온 팀입니다. <br><b>체형 보완 전문가·글로벌 퍼스널쇼퍼, 유니클로 본사 디자이너 등 20명 이상</b>의 패션 전문가가 함께하고, 평일 예약 시 수석 디렉터가 직접 진행합니다. 디렉팅 프로모션은 기본적으로 평일에 진행되며, 평일 방문이 어려우시면 신청 후 별도로 일정 상담이 가능합니다.</p>
+      <div class="team-stats">
+        <div class="team-stat"><b>3,000<span>명+</span></b><p>누적 디렉팅</p></div>
+        <div class="team-stat"><b>20<span>명+</span></b><p>패션 전문가</p></div>
+      </div>
+    </div>
+
+    <!-- 인사이트 콜아웃 -->
+    <div class="insight-box">
+      <p class="insight-q">💡 연예인에게 어울리는 옷이, 나한텐 왜 안 어울렸을까요?</p>
+      <p class="insight-a">완성된 연예인 체형과 일반인 체형은 전혀 다릅니다. <br>리얼미는 <b>일반인 체형을 보완하는 노하우</b>로 스타일링해드려요.</p>
+    </div>
+  </section>
+
+  <section data-sec="disc_s03_whyfail" class="whyfail" data-reveal>
+    <div class="eyebrow">WHY IT DIDN'T WORK</div>
+    <h2 class="sec-title">그동안 시도했던 방법들이<br>왜 <em>'그때 뿐'</em>이었을까요?</h2>
+    <p class="sec-sub">여러 도전이 성공하지 못했던 건,<br>나에게 맞는 방법이 아니었기 때문이죠.</p>
+    <div class="whyfail-list">
+      <div class="whyfail-card">
+        <div class="wf-head"><span class="wf-x">✕</span><b>유튜브 · 인스타 코디 영상</b></div>
+        <p>영상 속 스타일은 <b>그 사람의 체형과 얼굴</b>에 맞춰진 것입니다. 똑같이 따라 해도 나에게는 어울리지 않는 경우가 많습니다.</p>
+      </div>
+      <div class="whyfail-card">
+        <div class="wf-head"><span class="wf-x">✕</span><b>지인 · 매장 직원의 조언</b></div>
+        <p>그 자리에서는 도움이 되지만, <b>왜 어울리는지</b>까지는 알기 어렵습니다. <b>기준</b>이 남지 않으니 다음 선택은 다시 혼자의 몫이 됩니다.</p>
+      </div>
+      <div class="whyfail-card">
+        <div class="wf-head"><span class="wf-x">✕</span><b>몇 백, 몇 천짜리 스타일링 교육</b></div>
+        <p>몇 개월 동안 비싼 돈 들여서 받아도 똑같아요. <b>본인이 할 만큼 쉽지 않으면, 결국 되돌아 와요.</b></p>
+      </div>
+    </div>
+    <p class="whyfail-close">세 가지 모두 딱 한 가지가 빠져 있습니다.<br><b>나에게 맞춰 정리해주고, <br>혼자서도 유지할 수 있는 기준</b>입니다.<br><b class="wf-punch">리얼미는 바로 그 기준을 만들어 드립니다.</b></p>
+  </section>
+
+  <section data-sec="disc_s08_lookbook" class="lookbook" data-reveal>
+    <div class="eyebrow">WHY REAL ME</div>
+    <h2 class="sec-title">단순한 코디를 넘어<br><em>분위기까지 설계합니다</em></h2>
+    <p class="sec-sub">헤어 · 핏 · 컬러까지, 전문가의 시선으로 당신의 장점을 극대화합니다</p>
+    <div class="marquee">
+      <div class="marquee-track" id="lookTrack"></div>
+    </div>
+  </section>
+
+  <section data-sec="disc_s10_plans" class="plans-sec" id="plans" data-reveal>
+    <div class="eyebrow">PLAN &amp; PRICE</div>
+    <h2 class="sec-title">지금 신청하면 <em>첫 방문 50%</em></h2>
+    <p class="sec-sub">첫 방문 50% 혜택은 원데이 플랜에 사용할 수 있습니다.</p>
+    <div class="offer" id="offer">
+      <div class="offer-plans">
+        <!-- 2026-11-30 시안: 예약페이지(realme-booking-A)의 플랜 설명과 같은 내용으로 상세화 -->
+        <div class="offer-plan">
+          <div class="op-name">파인딩(Finding) 플랜</div>
+          <div class="op-price"><b>200,000원</b></div>
+          <p class="op-first">프라이빗 룸에서 1:1 진단 (30분)</p>
+          <ul class="op-desc">
+            <li>타인이 보는 나의 이미지 진단 (체형·얼굴형·피부타입 등)</li>
+            <li>진단 결과 (PDF) 제공</li>
+          </ul>
+        </div>
+        <div class="offer-plan hot">
+          <div class="op-badge">파인딩 플랜 포함</div>
+          <div class="op-name">원데이(One-day) 플랜</div>
+          <div class="op-price"><s>700,000원</s> <span class="op-off">50%</span> <b>350,000원</b></div>
+          <p class="op-first">프라이빗 룸에서 1:1 교육 (90분)</p>
+          <ul class="op-desc">
+            <li>체형 진단 (어깨·허리·다리 비율로 보완·강조 포인트 파악)</li>
+            <li>얼굴·인상 진단 (얼굴형·눈코입 비율·표정·분위기)</li>
+            <li>헤어·피부 타입 진단 (모질·피부 톤)</li>
+            <li>헤어 스타일링 (얼굴형·모질에 맞는 추천 + 현장 연출)</li>
+            <li>셀렉션 피팅 (색감·질감, 체형 보완하는 핏 만드는 법)</li>
+            <li>내추럴 SNS 프로필 촬영</li>
+          </ul>
+        </div>
+        <div class="offer-plan">
+          <div class="op-name">멤버십(Membership)</div>
+          <div class="op-price"><b>1,000,000원~</b></div>
+          <p class="op-first">시즌마다 이어가는 이미지 관리</p>
+          <ul class="op-desc">
+            <li>적립금으로 이용하는 스타일링 서비스</li>
+            <li>원데이 플랜 무료 진행</li>
+            <li>리얼미 프리미엄 착장 구매 가능</li>
+            <li>시즌별 착장 추천 및 이미지 업데이트 관리</li>
+          </ul>
+        </div>
+      </div>
+      <a href="#" class="offer-cta js-typeform" data-cta="offer">첫 방문 50% 혜택 신청하러 가기 →</a>
+      <p class="offer-note"><b>첫 방문 50% 혜택은 원데이 플랜에만 적용</b>됩니다.<br></p>
+    </div>
+  </section>
+
+  <section data-sec="disc_s11_faq" class="faq" data-reveal>
+    <div class="eyebrow">FAQ</div>
+    <h2 class="sec-title">신청 전, 궁금한 점</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>패션에 완전 문외한인데 괜찮을까요?</summary>
+        <p>오히려 그런 분들을 위한 서비스입니다. 기준이 없던 분일수록 변화의 폭이 큽니다. 아무것도 몰라도 디렉터가 처음부터 하나씩 잡아 드립니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>꼭 잠실 쇼룸에 방문해야 하나요?</summary>
+        <p>네. 대면 진단과 직접 입어보는 피팅이 핵심이라 방문이 필요합니다. 100% 사전예약제로 운영되며, 쇼룸 방문이 가능한 분만 신청해주세요.</p>
+      </details>
+      <details class="faq-item">
+        <summary>그 자리에서 옷을 꼭 사야 하나요?</summary>
+        <p>강매는 없습니다. 입어본 옷이 마음에 들면 구매할 수 있고, 구매하지 않아도 진단 결과와 나만의 스타일 기준은 그대로 남습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>시간은 얼마나 걸리나요?</summary>
+        <p>파인딩 플랜은 약 30분, 원데이 플랜은 약 90분 진행됩니다. 원하는 플랜을 선택해 방문하시면 됩니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>첫 방문 50% 혜택은 어떻게 받나요?</summary>
+        <p>신청서를 남기시면 50% 혜택이 적용된 시크릿 페이지가 열립니다. 첫 방문 원데이 플랜에 사용할 수 있습니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section data-sec="disc_s12_apply" id="apply" class="apply" data-reveal>
+    <div class="eyebrow">SECRET PROMOTION</div>
+    <h2 class="sec-title">첫 방문<br> <em>원데이 플랜 50% 특별 혜택</em></h2>
+
+    <div class="info-table">
+      <div class="info-row"><span>운영 시간</span><b>10:00 ~ 19:00</b></div>
+      <div class="info-row"><span>진행 장소</span><b>잠실 프라이빗 쇼룸</b></div>
+      <div class="info-row"><span>예약 안내</span><b>100% 사전예약제</b></div>
+    </div>
+    <div class="info-notice">
+      <p>리얼미 디렉팅은 <b>잠실 쇼룸 방문</b>으로 진행됩니다.<br>쇼룸 방문이 가능한 분만 신청해주세요!</p>
+    </div>
+
+    <a href="#" class="apply-cta js-typeform" data-cta="apply">지금 첫 방문 50% 혜택 신청하기</a>
+    <p class="apply-note">버튼을 누르면 간단한 신청서(약 1분)로 이동합니다.</p>
+  </section>
+</main>
+
+<!-- 실시간 시청자 플로팅 배지 -->
+<div class="live-viewers" id="liveViewers"><span class="lv-dot"></span>지금 <b id="viewerCount">-</b>명이 보고 있어요</div>
+
+<!-- 고정 푸터 CTA -->
+<div class="sticky-cta" id="stickyCta" role="region" aria-label="첫 방문 50% 혜택 신청 배너">
+  <div class="sticky-cta__inner">
+    <div class="tw-sticky__text"><strong>첫 방문 원데이 50%</strong><span>신청서 작성 약 1분</span></div>
+    <a href="#" class="sticky-cta__btn js-typeform" id="ctaBtn" data-cta="sticky">첫 방문 50% 혜택 신청 →</a>
+  </div>
+</div>
+
+<script src="main.js?v=20260831b"></script>
+<!-- 스크롤 뎁스 25/50/75 이벤트 (GA4 기본 scroll=90%만 있어 구간 보완, 2026-07-30)
+     이벤트명 자체를 scroll_25/50/75로 분리 — GA4에서 파라미터 등록 없이 바로 조회 가능 -->
+<script>
+(function(){
+  var marks = [25, 50, 75], sent = {};
+  function check(){
+    var h = document.documentElement;
+    var depth = (h.scrollTop + window.innerHeight) / h.scrollHeight * 100;
+    for (var i = 0; i < marks.length; i++) {
+      var m = marks[i];
+      if (!sent[m] && depth >= m) {
+        sent[m] = 1;
+        if (window.gtag) gtag('event', 'scroll_' + m);
+      }
+    }
+  }
+  window.addEventListener('scroll', check, { passive: true });
+})();
+</script>
+<!-- 섹션·세부지점 도달 트래킹은 2026-08-31 부터 main.js 로 통합됨.
+     여기에 다시 인라인으로 넣으면 이벤트가 2번 발사되므로 넣지 말 것. -->
+<!-- ▼ 광고 캠페인 꼬리표 → 예약금 결제번호 연결 (러버블 인입 대시보드 요청, 2026-10-08) — </body> 바로 전 ▼ -->
+<script>
+(function () {
+  var ENDPOINT = 'https://ztwowgfqatizbjwsbtqs.supabase.co/functions/v1/deposit-utm-capture';
+  var KEY = 'rm_pay_utm', TTL = 7 * 864e5;
+  var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var LIVE = /(^|\.)real-me\.co\.kr$/.test(location.hostname);   // 로컬·데모 페이지에서는 서버로 보내지 않음
+  function load() { try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.ts && Date.now() - o.ts < TTL) return o; } catch (e) {} return null; }
+  function store(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  // 1) 링크의 꼬리표를 브라우저에 7일 보관. 새 광고 클릭(utm_campaign 있음)이면 통째로 교체, 아니면 빈 칸만 보충
+  //    — 타입폼→결제 페이지로 넘어올 때 utm_source 가 기존형/신규형 버킷값으로 바뀌어 오므로 랜딩에서 저장한 원값을 지킨다
+  //    랜딩이 utm_source 를 '기존형/신규형/통합형/retarget'(랜딩 버킷)으로 바꿔 넘기므로, 그 값은 채널이 아니라
+  //    landing_variant 로 따로 보내고 채널(utm_source)은 'meta' 로 둔다 — 러버블이 채널을 정해진 목록으로만 받음(10/8 "invalid acquisition_channel: 신규형")
+  var BUCKET = { '기존형': 1, '신규형': 1, '통합형': 1, 'retarget': 1 };
+  try {
+    var q = new URLSearchParams(location.search), o = {}, has = false;
+    KEYS.forEach(function (k) { var v = q.get(k); if (v) { o[k] = v; has = true; } });
+    if (o.utm_source && BUCKET[o.utm_source]) { o.landing_variant = o.utm_source; o.utm_source = 'meta'; }
+    if (has) {
+      var prev = load();
+      if (o.utm_campaign || !prev) { o.host = location.hostname; o.landing = location.pathname; o.ts = Date.now(); store(o); }
+      else { KEYS.concat(['landing_variant']).forEach(function (k) { if (!prev[k] && o[k]) prev[k] = o[k]; }); store(prev); }
+    }
+  } catch (e) {}
+  // 2) 결제번호가 정해지면 그 번호에 꼬리표를 붙여 서버로 (페이지 동작에는 영향 없음)
+  var sent = {};
+  function send(mulNo) {
+    try {
+      if (!mulNo || sent[mulNo] || !LIVE) return;
+      var u = load(); if (!u) return;
+      u = JSON.parse(JSON.stringify(u)); delete u.ts;
+      u.mul_no = String(mulNo);
+      var p = document.querySelector('input[name="phone"], #input-phone, input[type="tel"]');
+      if (p && p.value) u.phone = String(p.value).replace(/\D/g, '');
+      var n = document.querySelector('input[name="name"], #input-name');
+      if (n && n.value) u.name = n.value.trim();
+      u.page = location.pathname;
+      sent[mulNo] = true;
+      var body = new Blob([JSON.stringify(u)], { type: 'text/plain' });
+      if (!(navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, body))) {
+        fetch(ENDPOINT, { method: 'POST', body: body, keepalive: true, mode: 'no-cors' }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  window.rmSendUtm = send; // 결제번호를 아는 곳에서 직접 호출 가능: rmSendUtm('결제번호')
+  // 3) 결제 생성 요청(create-payment / create-payment-v2) 응답에서 결제번호를 꺼내 전송.
+  //    응답을 다 읽은 뒤에 페이지로 넘겨서, 결제창으로 이동하기 전에 전송이 끝나게 한다.
+  if (window.fetch) {
+    var orig = window.fetch;
+    window.fetch = function () {
+      var url = arguments[0], out = orig.apply(this, arguments);
+      try {
+        var s = typeof url === 'string' ? url : ((url && url.url) || '');
+        if (s.indexOf('create-payment') > -1) {
+          out = out.then(function (r) {
+            return r.clone().json().then(function (j) {
+              try {
+                var m = j && (j.mul_no || j.mulNo || (j.data && (j.data.mul_no || j.data.mulNo)));
+                if (!m && j && j.payurl) { var mm = String(j.payurl).match(/[?&](?:mul_no|mulNo|mulno)=([^&#]+)/i); if (mm) m = decodeURIComponent(mm[1]); }
+                if (m) send(m);
+              } catch (e) {}
+              return r;
+            }, function () { return r; });
+          });
+        }
+      } catch (e) {}
+      return out;
+    };
+  }
+})();
+</script>
+<!-- ▲ 캠페인 꼬리표 끝 ▲ -->
+</body>
+</html>

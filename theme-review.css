@@ -1,0 +1,31 @@
+/* 후기형 랜딩 시안 (2026-12-10) — index_review.html 전용. 색은 theme-ivory-black-red.css 그대로, 히어로만 따로.
+   구간 순서: 히어로 → 글 후기 → 카톡 후기 → 공감 → 쇼룸 → 서비스 → 왜 리얼미 → 실패 이유 → 룩북 → 플랜 → FAQ → 신청 (프사 촬영 구간 없음) */
+.landing .hero .rv-title{font-size:32px;line-height:1.28;}
+.landing .hero .rv-proof{display:flex;justify-content:center;max-width:340px;margin:18px auto 4px;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;}
+.landing .hero .rv-proof div{flex:1;padding:12px 4px;text-align:center;}
+.landing .hero .rv-proof div+div{border-left:1px solid var(--line);}
+.landing .hero .rv-proof b{display:block;font-size:19px;font-weight:900;color:var(--rd);letter-spacing:-.02em;}
+.landing .hero .rv-proof span{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);}
+.landing .hero .rv-title .rv-one{white-space:nowrap;}
+
+/* ── 레드 줄이기 (2026-12-10 사용자 "레드가 너무 많은 거 같은데") ──
+   레드는 신청 버튼과 제목 강조 한 줄에만. 나머지는 검정·회색으로. */
+.landing{--lime:var(--ink); --terra-bright:var(--ink); --tw-terra:var(--ink);}
+.eyebrow,.hero-eyebrow,.landing .svc-head .svc-step{color:var(--muted);}
+.sec-title em,.landing .team-title em{background:linear-gradient(transparent 62%, #EFE9DB 62%);}
+.landing .hero .rv-proof b{color:var(--ink);}
+.landing .hero .hero-hint{color:var(--muted);}
+.landing .hero .hero-offer-pill{background:var(--ink);}
+.landing .stars{color:var(--ink);}
+.landing .op-first::before{color:var(--ink);}
+.live-viewers b{color:var(--ink);} .lv-dot{background:var(--ink);}
+/* 블랙 구간 안에서는 흰색 계열로 */
+.landing .lookbook,.landing .plans-sec{--lime:var(--ivory); --terra-bright:var(--ivory); --tw-terra:var(--ivory);}
+.landing .lookbook .eyebrow,.landing .plans-sec .eyebrow{color:#B9B1A3;}
+.landing .lookbook .sec-title em,.landing .plans-sec .sec-title em{color:var(--ivory);}
+.landing .plans-sec .offer-plan:not(.hot){--red:var(--ivory);--lime:var(--ivory);--rd:var(--ivory);--terra-bright:var(--ivory);}
+.landing .plans-sec .offer-plan.hot{--lime:var(--ink); --terra-bright:var(--ink);}
+/* 마지막 신청 구간: 레드 배경 → 블랙 배경 + 레드 버튼 */
+.landing .apply{background:var(--ink);}
+.landing .apply .info-notice{background:rgba(255,255,255,.08);}
+.landing .apply .apply-cta,.landing .apply a[class*="cta"]{background:var(--rd);color:#fff;}

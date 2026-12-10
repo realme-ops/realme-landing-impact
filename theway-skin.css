@@ -1,0 +1,189 @@
+/* the-way 스킨 (2026-11-30 시안) — style-ink.css 뒤에 얹는 덮어쓰기 전용 파일.
+   내용·섹션 순서·추적 코드는 할인 랜딩 그대로. the-way 에서 가져온 것은 색·배경·배치(정렬, 카드 모양, 상단 바, 하단 바)다.
+   되돌리기 = index.html 에서 스킨 link 두 줄과 .tw-nav / .tw-sticky__text 블록만 빼면 된다.
+   the-way 규칙: 빨강(--red)은 누르는 버튼에만, 그 밖의 강조는 차콜. */
+:root{
+  --navy:#fbfbf9;        /* 배경 — the-way surface-soft */
+  --navy-deep:#f6f6f3;   /* 옅은 면 — surface-card */
+  --navy-card:#ffffff;
+  --white:#262622;       /* 본문·제목 — charcoal */
+  --muted:#62625b;
+  --ink-mid:#62625b;
+  --line:#e5e5e0;
+  --line-soft:rgba(38,38,34,.04);
+  --shadow:rgba(38,38,34,0);
+  --red:#b81225;         /* 버튼 — the-way primary */
+  --red-deep:#9c0e1e;
+  --lime:#262622;        /* 버튼 밖 강조(숫자·체크·뱃지) — 차콜 */
+  --lime-soft:#c8c8c1;
+  --terra-soft:#f6f6f3;
+  --terra-line:#dadad3;
+  --terra-bright:#62625b;
+  --tw-font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --tw-r-md:16px; --tw-r-lg:28px; --tw-nav-h:56px;
+}
+html{scroll-padding-top:calc(var(--tw-nav-h) + 8px);}
+body{font-family:var(--tw-font);letter-spacing:-.012em;background:var(--navy);color:var(--white);}
+.landing{max-width:720px;}
+
+/* ── 상단 고정 바 ── */
+.tw-nav{position:sticky;top:0;z-index:9000;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.tw-nav__inner{max-width:720px;margin:0 auto;height:var(--tw-nav-h);padding:0 20px;display:flex;align-items:center;gap:12px;}
+.tw-nav__brand{font-weight:800;font-size:17px;letter-spacing:.02em;color:var(--red);text-decoration:none;}
+.tw-nav__cta{margin-left:auto;display:inline-flex;align-items:center;min-height:38px;padding:8px 16px;border-radius:9999px;
+  background:var(--red);color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;}
+.tw-nav__cta:active{background:var(--red-deep);transform:translateY(1px);}
+.hero .nav-row{display:none;}   /* 옛 'STYLING 로고 PERSONAL' 줄은 상단 바가 대신한다 */
+
+/* ── 섹션 머리: 가운데 → 왼쪽 정렬, 형광펜 박스 → 옅은 밑줄 면 ── */
+section{padding:44px 20px;}
+.eyebrow,.hero-eyebrow{text-align:left;font-size:13px;font-weight:600;letter-spacing:0;color:var(--muted);margin-bottom:10px;}
+.sec-title{text-align:left;font-size:26px;font-weight:800;line-height:1.38;letter-spacing:-.025em;}
+.sec-sub{text-align:left;font-size:15.5px;line-height:1.65;margin-top:12px;}
+.sec-title em,.hero-title em{background:linear-gradient(transparent 62%, #e5e5e0 62%);color:var(--white);padding:0 2px;border-radius:0;}
+
+/* ── 히어로 ── */
+.hero{text-align:center;padding-top:28px;}
+.hero .hero-eyebrow{text-align:center;}
+.hero-title{text-wrap:balance;}
+/* 쇼룸 섹션 전까지(히어로·공감·왜 그때뿐)는 제목·설명·맺음말을 가운데 정렬. 카드 안 본문은 왼쪽 그대로 */
+.pain .eyebrow,.pain .sec-title,.pain .sec-sub,.pain .pain-close,
+.whyfail .eyebrow,.whyfail .sec-title,.whyfail .sec-sub,.whyfail .whyfail-close{text-align:center;}
+/* 12/4 사용자: 진행 단계 구간 제목 3줄 가운데 */
+.service > .eyebrow,.service > .sec-title,.service > .sec-sub{text-align:center;}
+.hero-title{font-size:42px;font-weight:800;line-height:1.3;letter-spacing:-.035em;margin-bottom:18px;word-break:keep-all;}
+.hero-sub{font-size:16px;line-height:1.65;margin:0 0 20px;color:var(--muted);}
+.hero-sub span{font-size:16px !important;margin-bottom:6px !important;}
+.hero-hint,.slider-caption{text-align:center;}
+.ba-card{border-radius:var(--tw-r-lg);border:0;}
+.ba-tag,.ba-tag.a{top:auto;bottom:10px;left:10px;border-radius:9999px;padding:6px 11px;font-size:11px;font-weight:700;letter-spacing:.06em;
+  background:rgba(38,38,34,.72);color:#fff;}
+.ba-tag.a{background:rgba(255,255,255,.92);color:var(--white);}
+.hero-offer-pill{border-radius:9999px;}
+.hero-offer-pill b,.live-viewers b{color:var(--red);}
+.live-viewers{border-color:var(--terra-line);}
+
+/* ── 카드: 테두리·그림자 대신 옅은 면, 모서리 16 ── */
+.pain-card,.whyfail-card,.whyus-card,.rv-item,.team-panel,.insight-box,.offer,.offer-plan,.info-table,.faq-item{border-radius:var(--tw-r-md);box-shadow:none;}
+.pain-card,.whyfail-card,.whyus-card,.rv-item,.team-panel{background:var(--navy-deep);border-color:transparent;}
+.offer{border-color:var(--line);}
+.offer-plan{background:var(--navy-deep);border-color:transparent;}
+.offer-plan.hot{background:#fff;border:1.5px solid var(--white);}
+.faq-item{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;}
+.imgslot{background:var(--navy-deep);}
+.svc-slide,.shroom-img,.kakao-grid .imgslot,.rv-item .imgslot{border-radius:var(--tw-r-md);}
+.service .svc-block .svc-head{text-align:left;width:100%;}   /* index 안 인라인 가운데 정렬을 이긴다 */
+.pain-close,.whyfail-close,.kakao-more,.offer-note,.apply-note{text-align:left;}
+.stats-strip{justify-content:flex-start;text-align:left;gap:28px;}
+.stats-strip .stat b{font-family:var(--tw-font);font-weight:800;letter-spacing:-.02em;}
+
+/* ── 버튼: 알약 모양, 파란 번짐 그림자 제거 ── */
+.offer-cta,.apply-cta{border-radius:9999px;box-shadow:none;font-weight:700;font-size:17px;padding:17px 20px;}
+
+/* ── 하단 고정 바: '한 줄 설명 + 버튼' ── */
+.sticky-cta{background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:none;}
+.sticky-cta__inner{max-width:720px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:12px;flex-direction:row;}
+.tw-sticky__text{display:flex;flex-direction:column;line-height:1.35;min-width:0;}
+.tw-sticky__text strong{font-size:13.5px;font-weight:700;color:var(--white);white-space:nowrap;}
+.tw-sticky__text span{font-size:12px;color:var(--muted);white-space:nowrap;}
+.sticky-cta__btn{margin-left:auto;flex:none;width:auto;font-size:15px;font-weight:700;padding:13px 18px;border-radius:9999px;box-shadow:none;white-space:nowrap;}
+
+@media (max-width:520px){
+  .sec-title{font-size:24px;}
+  .hero-title{font-size:34px;}
+  .svc-head .svc-title{font-size:21px;}
+}
+@media (max-width:350px){ .tw-sticky__text span{display:none;} }
+
+/* ══════════ the-way 에서 그대로 가져온 두 블록 (2026-11-30) ══════════ */
+/* PC 에서 3열 카드·좌우 교차가 들어가도록 폭을 넓힌다. 글 위주 섹션은 가운데 좁은 폭 유지 */
+.landing{max-width:1080px;}
+.tw-nav__inner,.sticky-cta__inner{max-width:1080px;}
+.landing .pain-list,.landing .whyfail-list,.landing .faq-list,.landing .offer{max-width:680px;margin-left:auto;margin-right:auto;}
+
+/* ── ① 후기 카드: 사진 위 · 굵은 인용 한 줄 · 본문 · 아래 이름 (the-way 'REAL ME 찐 후기' 카드) ── */
+.landing .rv-list{display:grid;grid-template-columns:1fr;gap:20px;margin-top:28px;}
+.landing .rv-item{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;align-items:stretch;
+  background:var(--navy-deep);border:0;border-radius:var(--tw-r-lg);box-shadow:none;}
+.landing .rv-item .imgslot{border-radius:0;aspect-ratio:4/3;width:100%;}
+.landing .rv-item .imgslot img{object-position:50% 22%;}
+.landing .rv-text{display:flex;flex-direction:column;gap:12px;padding:24px;flex:1;}
+.landing .rv-head{order:1;font-size:18px;font-weight:700;line-height:1.4;color:var(--white);word-break:keep-all;}
+.landing .rv-text > p:not(.rv-head){order:2;font-size:14px;line-height:1.7;color:var(--muted);word-break:keep-all;}
+.landing .rv-top{order:3;margin:auto 0 0;padding-top:8px;}
+.landing .rv-top b{font-size:13px;font-weight:600;color:var(--muted);}
+.landing .stars{font-size:12px;color:var(--white);}
+@media (min-width:820px){ .landing .rv-list{grid-template-columns:repeat(3,minmax(0,1fr));} }
+
+/* ── ② STEP: 작은 단계 표시 · 큰 제목 · 본문 / 옆에 큰 사진 + 사진 위 알약 라벨. PC 는 좌우 교차 ── */
+.landing .service{background:var(--navy);}
+.landing .svc-block{display:flex;flex-direction:column;align-items:stretch;gap:18px;max-width:none;margin:48px 0 0;}
+.landing .svc-head{text-align:left;width:100%;}
+.landing .svc-head .svc-step{display:block;background:none;border:0;padding:0;margin:0 0 10px;
+  font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--muted);}
+.landing .svc-head .svc-title{font-size:24px;font-weight:800;line-height:1.35;letter-spacing:-.025em;}
+.landing .svc-head .svc-room{font-size:14px;font-weight:500;margin-top:8px;}
+.landing .svc-media{max-width:none;width:100%;margin:0;position:relative;border-radius:var(--tw-r-lg);overflow:hidden;}
+.landing .svc-carousel,.landing .svc-slide{border-radius:var(--tw-r-lg);}
+.landing .svc-media::after{position:absolute;left:14px;bottom:14px;z-index:3;padding:6px 12px;border-radius:9999px;
+  background:rgba(255,255,255,.94);color:var(--white);font-size:11px;font-weight:700;letter-spacing:.02em;pointer-events:none;}
+.landing .svc-block:nth-of-type(2) .svc-media::after{content:"파인딩 진단";}
+.landing .svc-block:nth-of-type(3) .svc-media::after{content:"원데이 피팅";}
+.landing .svc-block:nth-of-type(4) .svc-media::after{content:"멤버십 관리";}
+.landing .svc-dots{justify-content:flex-end;padding-right:14px;bottom:18px;}
+.landing .svc-body{max-width:none;margin:0;text-align:left;}
+.landing .svc-list{display:block;}
+.landing .svc-list li{font-size:14.5px;color:var(--muted);}
+@media (min-width:820px){
+  .landing .svc-block{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;row-gap:18px;
+    grid-template-areas:"head media" "body media";grid-template-rows:auto 1fr;margin-top:72px;}
+  .landing .svc-block.reverse{grid-template-areas:"media head" "media body";}
+  .landing .svc-head{grid-area:head;align-self:end;}
+  .landing .svc-body{grid-area:body;align-self:start;}
+  .landing .svc-media{grid-area:media;}
+  .landing .svc-head .svc-title{font-size:28px;}
+  .landing .svc-slide.imgslot{aspect-ratio:4/5;}
+}
+
+/* 폭을 넓힌 뒤 보정: 히어로 사진·글 위주 블록은 가운데 좁은 폭, STEP 글은 사진 높이의 가운데, 팀 제목 강조도 밑줄 면으로 */
+.landing .slider,.landing .team-panel,.landing .insight-box,.landing .whyus-grid{max-width:680px;margin-left:auto;margin-right:auto;}
+.landing .team-title em{background:linear-gradient(transparent 62%, #e5e5e0 62%);color:var(--white);padding:0 2px;border-radius:0;}
+@media (min-width:820px){ .landing .svc-block{grid-template-rows:1fr 1fr;} }
+
+/* 공감 01~05 (2026-11-30 수정): 줄 사이를 좁히고 글자를 키움. 흰 카드로 묶고, 목록 덩어리는 가장 긴 줄 폭에 맞춰 가운데로 */
+.landing .pain-list{gap:8px;width:fit-content;max-width:min(100%,760px);margin:28px auto 0;}
+.landing .pain-card{background:#fff;padding:14px 22px 14px 16px;gap:14px;border-radius:var(--tw-r-md);}
+.landing .pain-card p{font-size:17px;line-height:1.5;}
+@media (max-width:520px){
+  .landing .pain-list{width:100%;}
+  .landing .pain-card{padding:13px 16px 13px 14px;gap:12px;}
+  .landing .pain-card p{font-size:15.5px;}
+}
+
+/* 하단 신청 바 (2026-11-30 수정): 흰 바가 배경에 묻혀서 차콜 바 + 큰 빨간 버튼으로 눈에 띄게 */
+.sticky-cta{background:#262622;border-top:0;box-shadow:0 -6px 24px rgba(0,0,0,.18);}
+.sticky-cta__inner{padding:12px 16px calc(12px + env(safe-area-inset-bottom));}
+.tw-sticky__text strong{color:#fff;font-size:15px;}
+.tw-sticky__text span{color:rgba(255,255,255,.72);font-size:12.5px;}
+.sticky-cta__btn{font-size:16px;font-weight:800;padding:15px 22px;}
+@media (min-width:820px){
+  .sticky-cta__inner{padding:14px 24px;}
+  .tw-sticky__text strong{font-size:17px;}
+  .tw-sticky__text span{font-size:14px;}
+  .sticky-cta__btn{font-size:18px;padding:16px 30px;}
+}
+
+/* 플랜 카드 상세화 (2026-11-30): 예약페이지와 같은 설명 줄·마감 뱃지·50% 뱃지 */
+.landing .offer{max-width:760px;}
+.landing .op-first{clear:both;font-size:14px;font-weight:600;color:var(--white);margin:8px 0 0;word-break:keep-all;}
+.landing .op-first::before{content:"✔ ";font-size:11px;color:var(--muted);}
+.landing .op-closed{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:8px;background:rgba(38,38,34,.6);color:#fff;
+  font-size:11px;font-weight:700;white-space:nowrap;}
+.landing .op-off{display:inline-block;padding:2px 8px;border-radius:9999px;background:var(--red);color:#fff;font-size:12px;font-weight:800;vertical-align:middle;}
+.landing .op-desc li{word-break:keep-all;line-height:1.55;}
+.landing .op-first{flex-basis:100%;}
+.landing .op-closed{margin-right:auto;}
+.landing .op-desc li{font-size:13.5px;}
+
+/* STEP 사진 20% 축소 (2026-11-30) */
+.landing .svc-media{width:80%;margin:0 auto;justify-self:center;}
