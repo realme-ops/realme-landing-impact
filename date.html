@@ -88,6 +88,7 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,do
 }
 </style>
 <style>.shroom-tag{position:absolute;z-index:3;left:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;letter-spacing:.02em}</style>
+<style>.shroom-label{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:32px 0 0;color:inherit}.shroom-label b{font-size:20px;font-weight:700}.shroom-label span{font-size:13px;opacity:.7}.shroom-label+.shroom-marquee{margin-top:14px}.shroom-rev{animation-direction:reverse}</style>
 </head>
 <body>
 <!-- ============================================================
@@ -176,13 +177,14 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,do
        사진은 images/showroom-1.jpg ~ showroom-10.jpg (4:3 권장). JS가 자동 복제해 끊김 없이 흐름. -->
   <section data-sec="disc_s04_showroom" class="showroom" data-reveal>
     <div class="eyebrow">OUR SHOWROOM</div>
-    <h2 class="sec-title">잠실점 · 강남점<br><em>100평 프라이빗 쇼룸</em></h2>
+    <h2 class="sec-title">잠실점 · 강남점<br><em>150평 프라이빗 쇼룸</em></h2>
     <p class="sec-sub">이 규모의 <b>남성 전문 스타일링 쇼룸</b>, 어디서도 보기 어렵습니다.<br>이 공간 안에서 진단부터 스타일링까지 모든 게 끝납니다.</p>
     <div class="stats-strip">
       <div class="stat"><b>3,000+</b><span>누적 방문 고객</span></div>
       <div class="stat"><b>90,000+</b><span>누적 스타일링 시간</span></div>
       <div class="stat"><b>18,000+</b><span>스타일링 의류</span></div>
     </div>
+    <p class="shroom-label"><b>송파점</b><span>잠실 · 송파나루역</span></p>
     <div class="shroom-marquee">
       <div class="shroom-track" id="shroomTrack">
         <div class="imgslot r43 shroom-img" data-label="showroom-1.jpg"><img src="images/showroom-1.jpg" alt="리얼미 쇼룸 1" onerror="this.style.display='none'"></div>
@@ -193,6 +195,11 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,do
         <div class="imgslot r43 shroom-img" data-label="showroom-6.jpg"><img src="images/showroom-6.jpg" alt="리얼미 쇼룸 6" onerror="this.style.display='none'"></div>
         <div class="imgslot r43 shroom-img" data-label="showroom-7.jpg"><img src="images/showroom-7.jpg" alt="리얼미 쇼룸 7" onerror="this.style.display='none'"></div>
         <div class="imgslot r43 shroom-img" data-label="showroom-8.jpg"><img src="images/showroom-8.jpg" alt="리얼미 쇼룸 8" onerror="this.style.display='none'"></div>
+      </div>
+    </div>
+    <p class="shroom-label"><b>강남점</b><span>NEW OPEN</span></p>
+    <div class="shroom-marquee shroom-2">
+      <div class="shroom-track shroom-rev">
         <div class="imgslot r43 shroom-img" data-label="showroom-9.jpg" style="position:relative"><img src="images/showroom-9.jpg" alt="리얼미 강남점 쇼룸 1" loading="lazy" onerror="this.style.display='none'"><span class="shroom-tag">강남점</span></div>
         <div class="imgslot r43 shroom-img" data-label="showroom-10.jpg" style="position:relative"><img src="images/showroom-10.jpg" alt="리얼미 강남점 쇼룸 2" loading="lazy" onerror="this.style.display='none'"><span class="shroom-tag">강남점</span></div>
         <div class="imgslot r43 shroom-img" data-label="showroom-11.jpg" style="position:relative"><img src="images/showroom-11.jpg" alt="리얼미 강남점 쇼룸 3" loading="lazy" onerror="this.style.display='none'"><span class="shroom-tag">강남점</span></div>
@@ -203,6 +210,16 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,do
         <div class="imgslot r43 shroom-img" data-label="showroom-16.jpg" style="position:relative"><img src="images/showroom-16.jpg" alt="리얼미 강남점 디렉팅 현장 1" loading="lazy" onerror="this.style.display='none'"><span class="shroom-tag">강남점</span></div>
         <div class="imgslot r43 shroom-img" data-label="showroom-17.jpg" style="position:relative"><img src="images/showroom-17.jpg" alt="리얼미 강남점 디렉팅 현장 2" loading="lazy" onerror="this.style.display='none'"><span class="shroom-tag">강남점</span></div>
         <div class="imgslot r43 shroom-img" data-label="showroom-18.jpg" style="position:relative"><img src="images/showroom-18.jpg" alt="리얼미 강남점 디렉팅 현장 3" loading="lazy" onerror="this.style.display='none'"><span class="shroom-tag">강남점</span></div>
+        <div class="imgslot r43 shroom-img" data-label="showroom-9.jpg" style="position:relative"><img aria-hidden="true" src="images/showroom-9.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="shroom-tag">강남점</span></div>
+        <div class="imgslot r43 shroom-img" data-label="showroom-10.jpg" style="position:relative"><img aria-hidden="true" src="images/showroom-10.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="shroom-tag">강남점</span></div>
+        <div class="imgslot r43 shroom-img" data-label="showroom-11.jpg" style="position:relative"><img aria-hidden="true" src="images/showroom-11.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="shroom-tag">강남점</span></div>
+        <div class="imgslot r43 shroom-img" data-label="showroom-12.jpg" style="position:relative"><img aria-hidden="true" src="images/showroom-12.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="shroom-tag">강남점</span></div>
+        <div class="imgslot r43 shroom-img" data-label="showroom-13.jpg" style="position:relative"><img aria-hidden="true" src="images/showroom-13.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="shroom-tag">강남점</span></div>
+        <div class="imgslot r43 shroom-img" data-label="showroom-14.jpg" style="position:relative"><img aria-hidden="true" src="images/showroom-14.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="shroom-tag">강남점</span></div>
+        <div class="imgslot r43 shroom-img" data-label="showroom-15.jpg" style="position:relative"><img aria-hidden="true" src="images/showroom-15.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="shroom-tag">강남점</span></div>
+        <div class="imgslot r43 shroom-img" data-label="showroom-16.jpg" style="position:relative"><img aria-hidden="true" src="images/showroom-16.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="shroom-tag">강남점</span></div>
+        <div class="imgslot r43 shroom-img" data-label="showroom-17.jpg" style="position:relative"><img aria-hidden="true" src="images/showroom-17.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="shroom-tag">강남점</span></div>
+        <div class="imgslot r43 shroom-img" data-label="showroom-18.jpg" style="position:relative"><img aria-hidden="true" src="images/showroom-18.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="shroom-tag">강남점</span></div>
       </div>
     </div>
   </section>
